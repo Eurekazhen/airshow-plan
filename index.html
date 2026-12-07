@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang=zh>
+<head>
+<meta charset=utf-8>
+<meta name=viewport content='width=device-width,initial-scale=1'>
+<title>珠海航展去返组合 12.12–12.13</title>
+<style>body{margin:0 auto;padding:18px;max-width:780px;font-family:system-ui,sans-serif;background:#fcfcfb;color:#0b0b0b}
+@media(prefers-color-scheme:dark){body{background:#0d0d0d;color:#fff}}
+section{margin-bottom:18px}
+h1{font-size:18px}
+</style>
+</head>
+<body>
+<h1>珠海航展去返组合 · 12.12（周六）→ 12.13（周日）</h1>
+<script>window.__widgetPublish=function(t,d){window.dispatchEvent(new CustomEvent('widget-filter',{detail:d}))}</script>
+<section><style>
+#W1{font:13px/1.5 system-ui,sans-serif;color:var(--tx);min-height:150px;--tx:#0b0b0b;--i2:#52514e;--mu:#898781;--bd:rgba(11,11,11,.12);--s1:#2a78d6}
+@media(prefers-color-scheme:dark){#W1{--tx:#fff;--i2:#c3c2b7;--bd:rgba(255,255,255,.14);--s1:#3987e5}}
+#W1 *{box-sizing:border-box;margin:0}
+#W1 h3{font-size:15px;font-weight:600}
+#W1 .sub{font-size:12px;color:var(--i2);margin:3px 0 10px}
+#W1 .lb{font-size:12px;color:var(--mu);margin:8px 0 5px}
+#W1 .row{display:flex;flex-wrap:wrap;gap:6px}
+#W1 .ch{border:1px solid var(--bd);border-radius:9px;padding:6px 9px;cursor:pointer;font-size:12px;background:none;color:var(--tx)}
+#W1 .ch:hover{border-color:var(--s1)}
+#W1 .ch.on{background:var(--s1);border-color:var(--s1);color:#fff}
+#W1 .ch.ds{opacity:.32;cursor:not-allowed}
+#W1 .st{font-size:12px;color:var(--i2);margin-top:10px;padding:7px 9px;border:1px solid var(--bd);border-radius:8px}
+#W1 .st b{color:var(--tx)}
+</style>
+<div id='W1'>
+<h3>去返组合 · 珠海航展 12.12 → 12.13</h3>
+<div class='sub'>选去程后，返程自动屏蔽不匹配方式（开车去就得把车开回来；没开车去就开不了车回）· 班次锚点：去S6509 06:56 / 返S6620 17:54</div>
+<div class='lb'>去程 · 周六晚 深圳→珠海（含住宿）</div>
+<div class='row' id='W1go'></div>
+<div class='lb'>返程 · 周日晚 珠海→深圳</div>
+<div class='row' id='W1rt'></div>
+<div class='st' id='W1st'></div>
+</div>
+<script>
+(function(){
+var G=[['高铁直达·住瑞港湾','r'],['高铁·经广州南·住艾米果','r'],['大巴·住瑞港湾','b'],['自驾·停珠海北·住敏杰','c'],['自驾·停拱北·住瑞港湾','c'],['自驾·住广州南·住艾米果','c']];
+var R=[['高铁直达回深','r'],['高铁·经广州南回深','r'],['大巴回深','b'],['自驾回深（取车开回）','c']];
+var CP=['—','—','—','珠海北','拱北','广州南'];
+var go=0,ret=0;
+function ok(i){return G[go][1]=='c'?i==3:i!=3}
+function pub(){if(window.__widgetPublish)window.__widgetPublish('party',{go:go,ret:ret})}
+function render(){
+ document.getElementById('W1go').innerHTML=G.map(function(g,i){return '<button class=ch'+(i==go?' on':'')+' onclick=W1g('+i+')>'+g[0]+'</button>'}).join('');
+ document.getElementById('W1rt').innerHTML=R.map(function(r,i){var d=!ok(i);return '<button class=ch'+(i==ret?' on':'')+(d?' ds':'')+(d?'':' onclick=W1r('+i+')')+'>'+(d?'🚫 ':'')+r[0]+'</button>'}).join('');
+ document.getElementById('W1st').innerHTML='<b>当前组合</b>：去「'+G[go][0]+'」＋返「'+R[ret][0]+'」'+(G[go][1]=='c'?'（车停在'+CP[go]+'，返程必须开回）':'（无车随行，返程公共交通）');
+}
+window.W1g=function(i){go=i;if(!ok(ret)){ret=G[go][1]=='c'?3:0}render();pub()};
+window.W1r=function(i){if(ok(i)){ret=i;render();pub()}};
+render();
+})();
+</script></section>
+<section><style>
+#W3{font:13px/1.55 system-ui,sans-serif;color:var(--tx);min-height:100px;--tx:#0b0b0b;--i2:#52514e;--bd:rgba(11,11,11,.12)}
+@media(prefers-color-scheme:dark){#W3{--tx:#fff;--i2:#c3c2b7;--bd:rgba(255,255,255,.14)}}
+#W3 *{box-sizing:border-box;margin:0}
+#W3 .hd{font-size:15px;font-weight:600}
+#W3 .tl{display:flex;gap:9px;font-size:12.5px;margin:5px 0}
+#W3 .tl b{font-weight:600}
+#W3 .tl span{color:var(--i2)}
+#W3 .note{font-size:12px;color:var(--i2);margin-top:9px;padding:8px 10px;border:1px solid var(--bd);border-radius:8px}
+</style>
+<div id='W3'><div id='W3det'></div></div>
+<script>
+(function(){
+var G=[
+{nm:'高铁直达·住瑞港湾',go:'深圳北→珠海G直达~1h50m（无票走广州南换乘）；住瑞港湾公寓（拱北）',m:'06:40前进珠海站，S6509 06:56→07:32到机场',w:'拱北周六晚房价高，尽快订可退房型'},
+{nm:'高铁·经广州南·住艾米果',go:'深圳北→广州南G→城际到珠海（晚班密集）；住艾米果loft（南站店）',m:'广州南首班C~06:05→珠海07:20→城际07:35→机场08:10，赶不上S6509',w:'除非加开直达机场临客，否则到馆晚'},
+{nm:'大巴·住瑞港湾',go:'深圳→拱北口岸大巴2.5-3h（末班~20:00）；住瑞港湾公寓',m:'06:40前进珠海站，S6509 06:56→07:32到机场',w:'周六晚+深中通道车流，路上时间不可控'},
+{nm:'自驾·停珠海北·住敏杰',go:'深中通道→唐家湾敏杰酒店（约95km/1.5h），车停酒店',m:'06:00网约车→珠海站（20km）→S6509 06:56',w:'周日早全城打车，提前一晚约车；车位电话确认'},
+{nm:'自驾·停拱北·住瑞港湾',go:'深中通道→拱北瑞港湾公寓（约110km/1.5-2h），车停公寓/公共停车场',m:'06:40前进珠海站，S6509 06:56→07:32到机场',w:'公寓若无车位→珠海站/拱北口岸公共停车场'},
+{nm:'自驾·住广州南·住艾米果',go:'广深高速→广州南站旁艾米果loft（约140km/2h）',m:'同高铁经广州南：首班C→机场08:10',w:'最远车程+最多换乘，不推荐'}];
+var R=[
+{nm:'高铁直达回深',t:'S6620 18:28到珠海站→晚G直达回深圳北；无票兜底经广州南',w:'直达票紧俏，尽早买'},
+{nm:'高铁·经广州南回深',t:'S6620→珠海站→广州南C→深圳北G，班次多基本有票',w:''},
+{nm:'大巴回深',t:'S6620→珠海站→拱北口岸大巴回深圳',w:'大巴末班较早，先查末班时刻'},
+{nm:'自驾回深',t:'',w:''}];
+var CR=[
+'S6620 18:28到珠海站→城际/打车回珠海北取车→深中通道回深',
+'S6620 18:28到珠海站取车→晚饭后约20:00错峰返深',
+'S6620→珠海站→广州南C→取车走广深高速回深，到家约22:30'];
+var CW=['取车后长途驾驶，换驾更稳','航展最后一晚深中通道大概率缓行，务必错峰',''];
+var go=0,ret=0;
+function render(){
+ var g=G[go],r=R[ret],rt=r.t,rw=r.w;
+ if(ret==3){rt=CR[go-3];rw=CW[go-3]}
+ var tp=(G[go][1]=='c')?'往返同车：多人人均最省；返程吃晚饭错峰走':'往返皆公共交通：S6509、S6620与返程车票一起买，别只买单程';
+ document.getElementById('W3det').innerHTML='<div class=hd>去「'+g.nm+'」＋返「'+r.nm+'」</div><div class=tl><b>周六晚</b><span>'+g.go+'</span></div><div class=tl><b>周日早</b><span>'+g.m+'</span></div><div class=tl><b>周日返</b><span>'+rt+'</span></div><div class=note>'+((g.w?'⚠️ '+g.w:'')+(rw?'<br>⚠️ '+rw:'')+'<br>💡 '+tp)+'</div>';
+}
+window.addEventListener('widget-filter',function(e){var d=e.detail;if(!d)return;if(d.go!=null)go=d.go;if(d.ret!=null)ret=d.ret;render()});
+render();
+})();
+</script></section>
+<section><link rel=stylesheet href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'>
+<style>
+#LM{height:430px}
+.leaflet-tooltip{background:none;border:none;box-shadow:none;color:#0b0b0b;font:600 12px/1 system-ui;padding:0}
+</style>
+<div id='LM'></div>
+<div style='font:11px system-ui,sans-serif;color:#898781;margin-top:4px'>蓝=铁路 橙=公路（虚线=广深高速）· 返程线路加粗、节点放大 · 点线路看详情 · 底图高德</div>
+<script src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js' onload='LMi()'></script>
+<script>
+function LMi(){
+var m=L.map('LM',{attributionControl:false});
+L.tileLayer('https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}',{subdomains:'1234'}).addTo(m);
+function PB(d){if(window.__widgetPublish){window.__widgetPublish('party',d)}else{window.dispatchEvent(new CustomEvent('widget-filter',{detail:d}))}}
+var LY={},MH={},MK={},BW={};
+function M(id,ll,tip,ho){var x=L.circleMarker(ll,{radius:ho?7:5,fillColor:ho?'#eb6834':'#0b0b0b',color:'#fff',weight:2,fillOpacity:1}).addTo(m).on('click',function(){PB({mi:id})});x.bindTooltip(tip,ho?{}:{permanent:true,direction:'right',offset:[5,0]});MK[id]=x;if(ho)MH[id]=x}
+function W(id,p,c,w,dash){var o={color:c,weight:w,opacity:.85};if(dash){o.dashArray='6 5'}LY[id]=L.polyline(p,o).addTo(m).on('click',function(){PB({mi:id})});BW[id]=w}
+M('sn',[22.608,114.035],'深圳北');
+M('gn',[22.986,113.272],'广州南');
+M('zbn',[22.367,113.567],'珠海北');
+M('zb',[22.230,113.542],'珠海站');
+M('ap',[22.003,113.381],'✈️珠海机场·航展');
+M('h1',[22.245,113.55],'瑞港湾公寓',1);
+M('h2',[22.382,113.574],'敏杰酒店',1);
+M('h3',[23.001,113.283],'艾米果loft',1);
+W('r1',[[22.608,114.035],[22.782,113.690],[22.986,113.272]],'#2a78d6',3);
+W('r2',[[22.986,113.272],[22.767,113.250],[22.552,113.371],[22.417,113.485],[22.367,113.567],[22.242,113.525],[22.230,113.542]],'#2a78d6',3);
+W('r4a',[[22.608,114.035],[22.587,113.820],[22.562,113.720],[22.367,113.567]],'#eb6834',4);
+W('r4b',[[22.562,113.720],[22.477,113.565],[22.242,113.485],[22.230,113.542]],'#eb6834',4);
+W('r5',[[22.230,113.542],[22.182,113.525],[22.003,113.381]],'#2a78d6',4);
+W('r6',[[22.608,114.035],[22.760,113.720],[22.986,113.272]],'#eb6834',3,1);
+var GL=[['r1','r2'],['r1','r2'],['r4a','r4b'],['r4a'],['r4b'],['r6']],RL=[['r2','r1'],['r2','r1'],['r4b','r4a']],CR=[['r4a'],['r4b'],['r2','r6']],HL=['h1','h3','h1','h2','h1','h3'],RS=['sn','gn','zb',0],LS=null;
+window.addEventListener('widget-filter',function(e){var d=e.detail;if(!d||d.go==null)return;var rs=d.ret==3?(CR[d.go-3]||[]):RL[d.ret],on=GL[d.go].concat(rs);on.push('r5');for(var k in LY){LY[k].setStyle({opacity:on.indexOf(k)<0?.12:.95,weight:rs.indexOf(k)>=0?BW[k]+2:BW[k]})}var h=HL[d.go];for(var j in MH){MH[j].setStyle({radius:j==h?9:7})}if(LS){MK[LS].setStyle({radius:5})}LS=RS[d.ret]||0;if(LS){MK[LS].setStyle({radius:8})}});
+m.fitBounds([[21.97,113.24],[23.05,114.1]]);
+}
+if(window.L){LMi()}
+setTimeout(function(){if(!window.L){document.getElementById('LM').innerHTML='<p style=padding:16px;font:13px system-ui;color:#898781>地图库加载失败</p>'}},4000);
+</script></section>
+<section><style>
+#M2{font:13px/1.55 system-ui,sans-serif;color:var(--tx);min-height:60px;--tx:#0b0b0b;--i2:#52514e;--bd:rgba(11,11,11,.12);--s1:#2a78d6}
+@media(prefers-color-scheme:dark){#M2{--tx:#fff;--i2:#c3c2b7;--bd:rgba(255,255,255,.14)}}
+#M2 *{box-sizing:border-box;margin:0}
+#M2 .pn{font-size:12px;color:var(--i2);padding:9px 11px;border:1px solid var(--bd);border-radius:8px;min-height:40px;line-height:1.6}
+#M2 .pn b{color:var(--tx)}
+</style>
+<div id='M2'><div class='pn' id='M2p'></div></div>
+<script>
+(function(){
+var R4='【公路·深中通道】<br>去（周六）：④到唐家湾/珠海北约95km/1.5h；⑤到拱北约110km/1.5-2h；大巴③同走廊约2.5-3h<br>返（周日晚）：航展最后一晚大概率缓行，⑤建议拱北吃完晚饭约20:00错峰出发，或绕行虎门大桥';
+var D={
+r1:'【广深港高铁】深圳北⇄广州南<br>去（周六晚）：G约37分，晚班密集（方案②⑥）<br>返（周日晚）：广州南→深圳北晚班多，①直达/组合返程兜底<br>方案⑥自驾往返走广深高速（约140km/2h，虚线）',
+r2:'【广珠城际】广州南⇄珠海<br>去：C约1h15，首班约06:05、07:20到珠海（方案②⑥）；直达G连跑约1h50（方案①，班次少）<br>返：珠海→广州南C班次密集到晚间；方案④返程珠海站→珠海北城际（挑停靠班次）',
+r4a:R4,r4b:R4,
+r5:'【珠机城际】珠海站⇄珠海机场<br>去（周日早）：S6509 珠海站06:56→机场站07:32<br>返（周日晚）：S6620 机场站17:54→珠海站18:28<br>返程大客流：约16:30离馆去赶车，站内排队预留约1小时',
+r6:'【公路·广深高速】方案⑥自驾往返走廊<br>深圳北⇄广州南，约140km/单程2h，周日返程晚高峰更久',
+h1:'【瑞港湾公寓】拱北·珠海站商圈（示意位置）<br>方案①③⑤住处；车位需电话确认，无车位→珠海站/拱北口岸公共停车场<br>周日早06:40前步行进珠海站赶S6509',
+h2:'【敏杰酒店】珠海北·唐家湾店（示意位置）<br>方案④住处，近珠海北站，车位电话确认<br>周日06:00网约车→珠海站（约20km）；返程S6620到珠海站18:28→城际/打车回珠海北取车',
+h3:'【艾米果loft复式美宿】广州高铁南站店（示意位置）<br>方案②⑥住处，近广州南站；周日早赶首班C（约06:05）<br>方案⑥自驾停车另计',
+ap:'【珠海机场·航展展区】<br>去：S6509 07:32到站，出站接驳进展馆，早到抢好位置<br>看展：飞行表演一般上下午各一场（以官方当日公告为准）<br>返：约16:30离馆→S6620 17:54机场站发车→18:28珠海站；展期周边交通管制，社会车禁入',
+sn:'【深圳北站】出发与返回点（方案①②③⑥）',
+gn:'【广州南站】方案②⑥的换乘点；住艾米果loft（南站店）',
+zb:'【珠海站·拱北】换乘核心：S6509始发、S6620终到；住瑞港湾公寓；④返程在此转城际/打车回珠海北',
+zbn:'【珠海北站】方案④停车点，住敏杰酒店（唐家湾店）'};
+var O='点上方地图的线路、🏨酒店、✈️机场，这里显示去程+返程详情；在去返组合里选方式，地图会高亮往返线路';
+function $(id){return document.getElementById(id)}
+var GN=['高铁直达·住瑞港湾','高铁·经广州南·住艾米果','大巴·住瑞港湾','自驾·停珠海北·住敏杰','自驾·停拱北·住瑞港湾','自驾·住广州南·住艾米果'],RN=['高铁直达回深','高铁·经广州南回深','大巴回深','自驾回深（取车开回）'];
+window.addEventListener('widget-filter',function(e){var d=e.detail;if(!d)return;if(d.mi){$('M2p').innerHTML=D[d.mi]||O}else if(d.go!=null){$('M2p').innerHTML='<b>当前组合</b>：去「'+GN[d.go]+'」＋返「'+RN[d.ret]+'」——地图已高亮往返线路，点线路/地点看双向时刻'}});
+$('M2p').innerHTML=O;
+})();
+</script></section>
+</body>
+</html>
