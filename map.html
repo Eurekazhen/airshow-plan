@@ -77,7 +77,17 @@ body.zoomed .pin:not(.sel){opacity:.25}
 #planView.on{display:flex}
 #pvHead{flex:none;display:flex;align-items:center;gap:8px;background:var(--card);border-bottom:1px solid var(--bd);padding:8px 10px}
 #pvHead button{border:1px solid var(--bd);background:var(--card2);color:var(--tx);border-radius:9px;padding:5px 10px;font-size:12.5px;cursor:pointer}
-#pvTitle{flex:1;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pvTitle{flex:1;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;position:relative}
+#pvTitle::after{content:'▾';color:#7ea6e0;margin-left:5px;font-size:12px}
+#pvDrop{position:absolute;left:0;right:0;top:0;max-height:70%;overflow-y:auto;background:var(--card);border-bottom:1px solid var(--bd);z-index:12;display:none;box-shadow:0 10px 30px rgba(0,0,0,.6);padding:6px 8px 10px}
+#pvDrop.on{display:block}
+#pvDrop .dh{font-size:10.5px;color:var(--mu);padding:7px 8px 3px;letter-spacing:1px}
+#pvDrop .drow{display:flex;align-items:center;gap:9px;padding:9px 8px;border-radius:9px;cursor:pointer}
+#pvDrop .drow:active{background:var(--card2)}
+#pvDrop .drow.cur{background:rgba(37,99,235,.18);border:1px solid #2563eb}
+#pvDrop .drow .dn{flex:1;font-size:13px;font-weight:600}
+#pvDrop .drow .dn small{display:block;font-weight:400;color:var(--mu);font-size:10.5px}
+#pvDrop .drow .dc{font-size:10px;color:var(--mu)}
 #pvTitle small{color:var(--mu);font-weight:400;font-size:10.5px;display:block;line-height:1.2}
 #pvStage{flex:1;position:relative;overflow:hidden;touch-action:none}
 #pvCanvas{position:absolute;transform-origin:0 0;will-change:transform}
@@ -166,7 +176,8 @@ body.routing #sheet.tall{height:75%}
 <div id="planView">
 <div id="pvHead"><button id="pvBack">‹ 返回</button><div id="pvTitle"></div><button id="pvMode">🖼 官方原图</button><button id="pvList">☰</button></div>
 <div id="pvStage"><div id="pvCanvas"><img id="pvImg" alt="官方展位图"></div>
-<div id="pvHint">点展位/编号看详情 · 拖动/双指缩放</div>
+<div id="pvDrop"></div>
+<div id="pvHint">点展位/编号看详情 · 点标题切馆</div>
 <button id="pvFit">⤢ 全馆</button>
 <div id="pvCard"></div></div>
 </div>
@@ -477,6 +488,7 @@ function openPlan(id,mode){
   if(!h)return;
   const hasVec=!!VEC[id],hasImg=!!p;
   if(!hasVec&&!hasImg)return;
+  planView.classList.add('on');document.body.classList.add('plan-open');
   planZone=id;
   planMode=mode||(hasVec?'vec':'img');
   clearPinsAll();
@@ -495,7 +507,7 @@ function openPlan(id,mode){
   papply();
   document.body.classList.add('plan-open');
 }
-function closePlan(){planView.classList.remove('on');planZone=null;document.getElementById('pvCard').classList.remove('on');document.body.classList.remove('plan-open')}
+function closePlan(){planView.classList.remove('on');planZone=null;document.getElementById('pvCard').classList.remove('on');document.body.classList.remove('plan-open');document.getElementById('pvDrop').classList.remove('on')}
 document.getElementById('pvFit').addEventListener('click',()=>{
   const r=pvStage.getBoundingClientRect();
   const fitS=Math.min(r.width/pw,r.height/ph)*0.96;
@@ -514,7 +526,7 @@ document.getElementById('pvMode').addEventListener('click',()=>{
 // pan/zoom
 let pdrag=null,ppinch=null;const pptr=new Map();
 pvStage.addEventListener('pointerdown',e=>{
-  if(e.target.closest('.ppin')||e.target.closest('#pvCard')||e.target.closest('#pvFit'))return;
+  if(e.target.closest('.ppin')||e.target.closest('#pvCard')||e.target.closest('#pvFit')||e.target.closest('#pvDrop'))return;
   pptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(pptr.size===1){pdrag={x:e.clientX,y:e.clientY,tx:ptx,ty:pty,moved:0};pvStage.setPointerCapture(e.pointerId)}
   else if(pptr.size===2){const p=[...pptr.values()];ppinch={d:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y),sc:psc,cx:(p[0].x+p[1].x)/2,cy:(p[0].y+p[1].y)/2,tx:ptx,ty:pty};pdrag=null}
@@ -562,7 +574,7 @@ pvStage.addEventListener('wheel',e=>{
 },{passive:false});
 let lastTap=0;
 pvStage.addEventListener('pointerup',e=>{
-  if(e.target.closest('.ppin')||e.target.closest('#pvCard')||e.target.closest('#pvFit'))return;
+  if(e.target.closest('.ppin')||e.target.closest('#pvCard')||e.target.closest('#pvFit')||e.target.closest('#pvDrop'))return;
   const now=Date.now();
   if(now-lastTap<300&&pptr.size===0){
     const r=pvStage.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
@@ -570,7 +582,38 @@ pvStage.addEventListener('pointerup',e=>{
     ptx=mx-(mx-ptx)*ns/psc;pty=my-(my-pty)*ns/psc;psc=ns;papply();
   }
   lastTap=now;
-});const CAT={see:{c:'#ff5a5a',e:'👀',n:'必看'},free:{c:'#ffb020',e:'🎁',n:'羊毛'},buy:{c:'#c084fc',e:'🛍',n:'购物'},food:{c:'#34d399',e:'🍜',n:'餐饮'},move:{c:'#60a5fa',e:'🚪',n:'交通'},fly:{c:'#22d3ee',e:'✈️',n:'表演'}};
+});
+// ---- title dropdown: switch halls ----
+const pvDrop=document.getElementById('pvDrop');
+function buildDrop(){
+  const halls=DATA.halls.filter(h=>VEC[h.id]||PLANS[h.id]);
+  let html='<div class="dh">切换场馆（'+halls.length+'馆有展位图）· 点标题或空白处收起</div>';
+  halls.forEach(h=>{
+    const nf=h.items.filter(i=>i.t.includes('free')).length;
+    html+=`<div class="drow${h.id===planZone?' cur':''}" data-z="${h.id}"><div class="dn">${h.star===3?'⭐ ':''}${h.n}<small>${h.sub||''}</small></div><div class="dc">${h.items.length}点${nf?' · '+nf+'羊毛':''}</div></div>`;
+  });
+  pvDrop.innerHTML=html;
+  pvDrop.querySelectorAll('.drow').forEach(r=>{
+    const go=e=>{
+      e.stopPropagation();e.preventDefault();
+      const z=r.dataset.z;
+      pvDrop.classList.remove('on');
+      if(z!==planZone){suppressPlan=true;enterZone(z);suppressPlan=false;
+        openPlan(z,VEC[z]?planMode:'img');}
+    };
+    r.addEventListener('pointerup',go);
+    r.addEventListener('click',go);
+  });
+}
+pvTitle.addEventListener('click',e=>{
+  e.stopPropagation();
+  if(pvDrop.classList.contains('on')){pvDrop.classList.remove('on');return}
+  buildDrop();pvDrop.classList.add('on');
+});
+pvDrop.addEventListener('click',e=>{if(!e.target.closest('.drow'))pvDrop.classList.remove('on')});
+document.getElementById('pvCard').addEventListener('click',()=>pvDrop.classList.remove('on'));
+pvStage.addEventListener('pointerdown',e=>{if(!e.target.closest('#pvDrop'))pvDrop.classList.remove('on')},true);
+const CAT={see:{c:'#ff5a5a',e:'👀',n:'必看'},free:{c:'#ffb020',e:'🎁',n:'羊毛'},buy:{c:'#c084fc',e:'🛍',n:'购物'},food:{c:'#34d399',e:'🍜',n:'餐饮'},move:{c:'#60a5fa',e:'🚪',n:'交通'},fly:{c:'#22d3ee',e:'✈️',n:'表演'}};
 const stage=document.getElementById('stage'),canvas=document.getElementById('canvas');
 const sheet=document.getElementById('sheet'),shBody=document.getElementById('shBody'),shTitle=document.getElementById('shTitle'),shSub=document.getElementById('shSub');
 const crumb=document.getElementById('crumb'),backBtn=document.getElementById('back');
